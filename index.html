@@ -513,7 +513,7 @@ input:focus{outline:2px solid var(--acc);outline-offset:1px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const VER=60,MAP=110,PR=.55,LOBBY=10,PLANE_T=24,PLANE_H=30,MAXP=32,PICK=.85,CHEST_T=1.5,HEAL_T=1.6,BD_HEAL=20,BD_MAX=5;
+const VER=61,MAP=110,PR=.55,LOBBY=10,PLANE_T=24,PLANE_H=30,MAXP=32,PICK=1.5,CHEST_T=1.5,HEAL_T=1.6,BD_HEAL=20,BD_MAX=5;
 const COLORS=[0xff5d8f,0x4cc9f0,0xffd23f,0x7ae582,0xb388ff,0xff8c42];
 const CSS=['#ff5d8f','#4cc9f0','#ffd23f','#7ae582','#b388ff','#ff8c42'];
 const SKINS=[0xffd9b3,0xf1c27d,0xc68642,0x8d5524],SKCSS=['#ffd9b3','#f1c27d','#c68642','#8d5524'];
@@ -928,8 +928,16 @@ function tuftGeo(n,h,c0,c1){const L=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*
  inst(cornGeo,cornMat,cornL,t=>{dm.position.set(t[0],0,t[1]);dm.rotation.y=t[3];dm.scale.set(1,t[2],1)}).castShadow=false;
  for(const ch of chests){const g=new THREE.Group();g.position.set(ch.x,0,ch.z);g.rotation.y=ch.a;if(ch.mega){g.scale.setScalar(1.45);const sp=ch;anims.push(t=>{if(!sp.open&&Math.random()<.08&&Math.hypot(sp.x-camT.x,sp.z-camT.z)<26)emit(sp.x+(Math.random()-.5)*1.6,.6+Math.random(),sp.z+(Math.random()-.5)*1.2,[0xffd23f,0xfff2a0,0xc77dff],1,.6,{vy:1.2,g:-.5,life:.9,s:.07})})}addMesh(CHG[ch.gold?1:0].base,VC,g,.04);const lid=new THREE.Group();lid.position.set(0,.66,-.43);addMesh(CHG[ch.gold?1:0].lid,VC,lid,.04);g.add(lid);scene.add(g);ch.g=g;ch.lid=lid;ch.open=false;ch.openT=-1}
 }
-function planeGeo(){return planeGeoC||(planeGeoC=merge([P(rbox(2.2,2.1,8,.8,4),0xf4f1e8,0,0,0),P(GB.sph2,0xf4f1e8,0,0,3.9,0,0,0,1.05,1.02,1.1),P(rbox(13,.3,2,.12,2),0xe5483b,0,.2,.6),P(rbox(4.6,.24,1.3,.1,2),0xe5483b,0,.4,-3.6),P(rbox(.24,1.8,1.4,.1,2),0xe5483b,0,1.4,-3.6),
- P(rbox(2.24,.4,7,.15,2),0xe5483b,0,-.3,0),P(GB.cyl,0x3a3a48,-3.5,-.05,1.9,Math.PI/2,0,0,.45,1.5,.45),P(GB.cyl,0x3a3a48,3.5,-.05,1.9,Math.PI/2,0,0,.45,1.5,.45),P(rbox(1.4,.6,.9,.25,2),0x9fe3f0,0,.75,3.1)]))}
+function planeGeo(){if(planeGeoC)return planeGeoC;const W=0xf6f3ea,Rd=0xe5483b,Bl=0x2f6fd0,Gl=0x9fe3f0,Dk=0x3a3a48,Y=0xffd23f,L=[];
+ L.push(P(rbox(2.5,2.4,8.4,1.05,4),W,0,0,0),P(GB.sph2,W,0,-.05,4.15,0,0,0,1.2,1.15,1.25),P(GB.sph2,W,0,.25,-4.1,0,0,0,.95,.9,1.1));
+ L.push(P(rbox(2.54,.5,8,.2,2),Rd,0,-.55,.1),P(rbox(2.56,.18,8.2,.08,1),Bl,0,-.12,.1));
+ for(let z=-2.6;z<=2.4;z+=.95)for(const sx of[-1,1])L.push(P(GB.sph,Gl,sx*1.25,.42,z,0,0,0,.05,.22,.2));
+ L.push(P(rbox(1.7,.75,1.2,.35,3),Gl,0,.82,3.55),P(GB.sph2,0xffffff,.35,1.05,3.8,0,0,0,.22,.1,.18));
+ L.push(P(rbox(14,.34,2.3,.17,3),Rd,0,.05,.7),P(rbox(1.6,.36,2.32,.12,2),W,6.3,.06,.7),P(rbox(1.6,.36,2.32,.12,2),W,-6.3,.06,.7),P(rbox(10,.37,.35,.1,1),Y,0,.07,1.75));
+ for(const sx of[-3.5,3.5]){L.push(P(GB.cyl,0xc9ced6,sx,-.05,1.5,Math.PI/2,0,0,.55,2.2,.55),P(GB.cyl,Rd,sx,-.05,2.55,Math.PI/2,0,0,.58,.25,.58),P(GB.sph2,Dk,sx,-.05,2.72,0,0,0,.28,.28,.2),P(GB.cyl,Dk,sx,-.05,.35,Math.PI/2,0,0,.4,.2,.4))}
+ L.push(P(rbox(5.2,.26,1.5,.12,2),Rd,0,.45,-4.1),P(rbox(.3,2.2,1.7,.14,2),Rd,0,1.55,-4.15,-.25,0,0),P(rbox(.34,.45,1.2,.1,1),W,0,2.1,-4.3,-.25,0,0),P(GB.sph,Y,0,2.62,-4.45,0,0,0,.14));
+ L.push(P(GB.cyl,Dk,-.7,-1.3,2.2,0,0,0,.1,.5,.1),P(GB.cyl,Dk,.7,-1.3,2.2,0,0,0,.1,.5,.1),P(GB.cyl,0x1b1b22,-.7,-1.55,2.2,0,0,Math.PI/2,.22,.18,.22),P(GB.cyl,0x1b1b22,.7,-1.55,2.2,0,0,Math.PI/2,.22,.18,.22));
+ return planeGeoC=merge(L)}
 var planeGeoC=null;
 /* galões: malha instanciada; some quando explode */
 const canGeo=merge([CV(0,.5,0,.36,1,0xb3261e),CV(0,.12,0,.378,.07,0x7d1a14),CV(0,.88,0,.378,.07,0x7d1a14),CV(0,.5,0,.368,.22,0xffc531),CV(0,.5,0,.37,.05,0x1b1b22),CV(0,1.005,0,.33,.012,0x8e2a20),CV(.16,1.03,.1,.055,.05,0x3a3a48),CV(-.14,1.02,-.08,.04,.03,0x3a3a48)]);
@@ -978,7 +986,7 @@ function randFree(rad,cx,cz){for(let k=0;k<200;k++){const a=Math.random()*Math.P
 
 /* ---- avião, suprimento, clarão, pilar, fantasminha ---- */
 const propGeo=merge([B(0,0,0,.12,2.2,.06,0x2a2a34,.03),B(0,0,0,2.2,.12,.06,0x2a2a34,.03)]);
-function makePlane(){const g=new THREE.Group();addMesh(planeGeo(),VC,g,.07);const props=[];for(const x of[-3.5,3.5]){const p=new THREE.Group();p.position.set(x,-.05,2.7);addMesh(propGeo,VC,p,0,false);g.add(p);props.push(p)}g.userData.props=props;g.visible=false;scene.add(g);return g}
+function makePlane(){const g=new THREE.Group();addMesh(planeGeo(),VC,g,.07);const props=[];for(const x of[-3.5,3.5]){const p=new THREE.Group();p.position.set(x,-.05,2.95);addMesh(propGeo,VC,p,0,false);g.add(p);props.push(p)}g.userData.props=props;g.visible=false;scene.add(g);return g}
 const plane=makePlane(),supPlane=makePlane();
 const airGeo={base:merge([B(0,.5,0,1.4,1,1.4,0x3a7bd5,.1),B(0,.5,.71,1.42,.26,.04,0xffd23f,.02),B(0,.5,-.71,1.42,.26,.04,0xffd23f,.02),B(.71,.5,0,.04,.26,1.42,0xffd23f,.02),B(-.71,.5,0,.04,.26,1.42,0xffd23f,.02)]),lid:merge([B(0,.11,.71,1.5,.22,1.5,0x2f6ac0,.08),B(0,.23,.71,.3,.04,1.52,0xffd23f,.01),B(0,.23,.71,1.52,.04,.3,0xffd23f,.01)])};
 const crateDropGeo=merge([B(0,.6,0,1.4,1.2,1.4,0x3a7bd5,.12),B(0,.6,.71,1.42,.3,.04,0xffd23f,.02),B(0,.6,-.71,1.42,.3,.04,0xffd23f,.02),B(.71,.6,0,.04,.3,1.42,0xffd23f,.02),B(-.71,.6,0,.04,.3,1.42,0xffd23f,.02),B(0,1.21,0,.3,.04,1.42,0xffd23f,.01)]);
@@ -1160,11 +1168,12 @@ function makeChibi(ci,hat,skin,of){return makeHero(of);const G=chibiGeos(COLORS[
  const sh=new THREE.Mesh(shadowGeo,shadowMat);sh.rotation.x=-Math.PI/2;sh.position.y=.03;g.add(sh);
  const chute=new THREE.Group();chute.position.y=3.1;chute.scale.setScalar(.72);addMesh(chuteGeo,VC,chute,.04,false);chute.visible=false;root.add(chute);
  scene.add(g);return{g,root,mat,legs,arms,gun,chute,sh,gw:null}}
+const VCB=new THREE.MeshBasicMaterial({vertexColors:true}),VCBT=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.45,depthWrite:false});
 const VCT=rimify(new THREE.MeshToonMaterial({vertexColors:true,gradientMap:grad,transparent:true,opacity:.45,depthWrite:false}),.22);
 function setBack(m,w,r){const key=w?w+(r|0):'';if(m.bk===key)return;m.bk=key;
  if(!m.back){const C=m.C||CHARS[0],M=C.M,HBs=C.HB,S=C.HS;m.back=new THREE.Group();const inn=new THREE.Group();m.back.add(inn);m.back.userData.in=inn;
   m.back.position.set(0,(.06)*S,(M.zc-M.td-.07-HBs[1][4])*S);m.back.rotation.set(0,0,.62);inn.rotation.set(-Math.PI/2,0,Math.PI);inn.position.set(0,-.16,0);(m.B&&m.B.spine?m.B.spine:m.root).add(m.back)}
- const inn=m.back.userData.in;inn.clear();m.trK=null;if(w&&WEAP[w]&&!isMelee(w))addMesh(weaponGeo(w,r|0),VC,inn,0)}
+ const inn=m.back.userData.in;inn.clear();m.trK=null;if(w&&WEAP[w]&&!isMelee(w))addMesh(weaponGeo(w,r|0),VCB,inn,0,false).receiveShadow=false}
 function setGun(m,w,r){const key=w+(r|0);if(m.gw===key)return;m.gw=key;m.gun.clear();const mel=isMelee(w);
  if(w!=='f'&&WEAP[w]){const gg=new THREE.Group();addMesh(weaponGeo(w,r),m.sil?VCL:VC,gg,0);if(m.sil)addSil(gg,weaponGeo(w,r));if(mel&&!m.hero)gg.position.set(.38,-.05,-.25);m.gun.add(gg)}
  m.arms[0].rotation.y=mel?.15:.42;m.arms[1].rotation.y=mel?-.15:-.42;m.arms[0].rotation.x=m.arms[1].rotation.x=mel?-.1:0;m.lw=w}
@@ -1379,7 +1388,7 @@ const rollR=(R,tab)=>{let x=R()*tab.reduce((a,b)=>a+b,0);for(let i=0;i<tab.lengt
 const T_GROUND=[55,28,12,5,0],T_CHEST=[0,35,40,20,5],T_GOLD=[0,0,30,48,22],T_DROP=[0,0,0,50,50];
 function addLoot(x,z,ty,rar,o){o=o||{};const hIn=houses.find(h=>h.enter&&!h.open&&Math.abs(x-h.x)<h.hw&&Math.abs(z-h.z)<h.hd)||null;if(!WEAP[ty])rar=0;const id=o.id!=null?o.id:loot.length;if(lootById.has(id))return lootById.get(id);
  const g=new THREE.Group(),it=new THREE.Group();g.position.set(x,0,z);g.add(it);
- if(WEAP[ty]){const s=new THREE.Group();s.scale.setScalar(isMelee(ty)?1.3:1.7);addMesh(weaponGeo(ty,rar),VCL,s,0,false);if(!hIn)addSil(s,weaponGeo(ty,rar));if(isMelee(ty))s.rotation.z=.5;it.add(s)}else{addMesh(itemGeo[ty],VCL,it,0,false);if(!hIn)addSil(it,itemGeo[ty])}
+ if(WEAP[ty]){const s=new THREE.Group();s.scale.setScalar(isMelee(ty)?1.3:1.7);addMesh(weaponGeo(ty,rar),VCL,s,0,false);if(!hIn)addSil(s,weaponGeo(ty,rar));if(isMelee(ty))s.rotation.z=.5;it.add(s)}else{const s=new THREE.Group();s.scale.setScalar(1.5);addMesh(itemGeo[ty],VCL,s,0,false);if(!hIn)addSil(s,itemGeo[ty]);it.add(s)}
  const col=WEAP[ty]?RAR[rar].c:ITEM[ty].c;const rg=new THREE.Mesh(ringGeo,ringMat(col));rg.rotation.x=-Math.PI/2;rg.position.y=.05;g.add(rg);const dc=new THREE.Mesh(discGeo,discM);dc.rotation.x=-Math.PI/2;dc.position.y=.04;g.add(dc);
  if(WEAP[ty]&&rar>=3)g.add(new THREE.Mesh(pillarGeo,pillarMat(col)));
  lootGroup.add(g);const l={house:hIn,id,x,z,ty,rar,at:o.at||0,chest:o.chest==null?-1:o.chest,g,it,taken:false,pop:0,popO:null};
@@ -1814,7 +1823,7 @@ function updateMe(dt,z){me.id=myId;me.moving=false;me.vis=me.inMatch===cur.n&&cu
  let best=null,bd=1.35,bestCh=null;const grp=[];for(const l of loot){if(!lootReady(l)||l.pop)continue;const d=Math.hypot(l.x-me.x,l.z-me.z);if(d<1.6&&usefulFor(me,l))grp.push(l);if(d<bd&&usefulFor(me,l)){bd=d;best=l}}
  if(!best)for(const ch of chests){if(ch.open||(ch.air&&cur.t<ch.at))continue;const d=Math.hypot(ch.x-me.x,ch.z-me.z);if(d<1.9){bestCh=ch;break}}
  const tgt=best||bestCh;
- if(tgt){if(me.pickL!==tgt){me.pickL=tgt;me.pickP=0}const onlyAmmo=best&&grp.length&&grp.every(l=>l.ty==='b'||l.ty==='o'),dur=bestCh?(bestCh.air?2:CHEST_T):onlyAmmo?.3:PICK;me.pickP+=dt/dur;me.pick=tgt;me.pickG=best?grp.filter(l=>l!==best&&!(WEAP[l.ty]&&WEAP[best.ty])):[];
+ if(tgt){if(me.pickL!==tgt){me.pickL=tgt;me.pickP=0}const onlyAmmo=best&&grp.length&&grp.every(l=>l.ty==='b'||l.ty==='o'),dur=bestCh?(bestCh.air?2:CHEST_T):onlyAmmo?.5:PICK;me.pickP+=dt/dur;me.pick=tgt;me.pickG=best?grp.filter(l=>l!==best&&!(WEAP[l.ty]&&WEAP[best.ty])):[];
   if(me.pickP>=1){me.pickP=0;me.pickL=null;me.pick=null;
    if(bestCh){openChest(bestCh);vib(40)}
    else{const L=[best,...grp.filter(l=>l!==best&&!(WEAP[l.ty]&&WEAP[best.ty]))];let k=0;
@@ -1846,7 +1855,7 @@ function drawActor(a,dt,local,viewer,clk){
  setGun(m,a.dw||'f',a.dwr|0);if(m.hero){setBack(m,a.bw||'',a.bwr|0);if(m.back)m.back.visible=!(a.dieT>0)&&a.alive!==false&&a.st!=='p'}
  a.flash=Math.max(0,a.flash-dt);if(a.flash>0){const f=a.flash/.16;if(!m.hero)m.mat.emissive.setRGB(f,f*.25,f*.3);else if(f>.55){const w=1+6*(f-.55);m.mat.color.setRGB(w,w,w)}else m.mat.color.setRGB(1+f*1.3,1-f,1-f)}else{if(!m.hero)m.mat.emissive.setScalar(0);else m.mat.color.setScalar(1)}
  a.sq=Math.max(0,a.sq-dt);const sq=a.sq>0?Math.sin(a.sq/.25*Math.PI)*.22:0,SS=m.hero&&m.hp&&m.hp.ss||[1,1];a.hs=Math.max(0,(a.hs||0)-dt);let hx=1,hy=1;if(a.hs>0){const k=1-a.hs/.24,amp=(1-k)*(1-k)*(a.hsB||1),o=Math.cos(k*17)*.2*amp;hx=1+o;hy=1-o*1.2}m.root.scale.set((1+sq)*SS[0]*hx,(1-sq)*SS[1]*hy,(1+sq)*SS[0]*hx);
- if(a===meActor){const tr=!!me.bush;a.semi=tr;const k=tr+'|'+m.gw+'|'+m.bk;if(m.trK!==k){m.trK=k;for(const G of[m.gun,m.back])if(G)G.traverse(o=>{if(o.isMesh&&(o.material===VC||o.material===VCT))o.material=tr?VCT:VC})}}
+ if(a===meActor){const tr=!!me.bush;a.semi=tr;const k=tr+'|'+m.gw+'|'+m.bk;if(m.trK!==k){m.trK=k;for(const G of[m.gun,m.back])if(G)G.traverse(o=>{if(o.isMesh&&(o.material===VC||o.material===VCT))o.material=tr?VCT:VC;else if(o.isMesh&&(o.material===VCB||o.material===VCBT))o.material=tr?VCBT:VCB})}}
  if(a.st==='a'){m.legs[0].rotation.x=Math.sin(clk*3)*.3;m.legs[1].rotation.x=-Math.sin(clk*3)*.3;m.root.rotation.z=Math.sin(clk*1.6)*.08;m.root.position.y=0}
  else{if(moved>1)a.walk+=dt*(m.hero?clamp(moved*4.2,8,26):14);else if(!m.hero)a.walk*=.82;const s=Math.sin(a.walk);m.legs[0].rotation.x=s*.7;m.legs[1].rotation.x=-s*.7;m.root.position.y=Math.abs(s)*(m.hero?.035:.08);m.root.rotation.z=s*(m.hero?.025:.05)}
 
