@@ -515,7 +515,7 @@ input:focus{outline:2px solid var(--acc);outline-offset:1px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const VER=62,MAP=110,PR=.55,LOBBY=10,PLANE_T=24,PLANE_H=30,MAXP=32,PICK=1.5,CHEST_T=1.5,HEAL_T=1.6,BD_HEAL=20,BD_MAX=5;
+const VER=64,MAP=110,PR=.55,LOBBY=10,PLANE_T=24,PLANE_H=30,MAXP=32,PICK=1.5,CHEST_T=1.5,HEAL_T=1.6,BD_HEAL=20,BD_MAX=5;
 const COLORS=[0xff5d8f,0x4cc9f0,0xffd23f,0x7ae582,0xb388ff,0xff8c42];
 const CSS=['#ff5d8f','#4cc9f0','#ffd23f','#7ae582','#b388ff','#ff8c42'];
 const SKINS=[0xffd9b3,0xf1c27d,0xc68642,0x8d5524],SKCSS=['#ffd9b3','#f1c27d','#c68642','#8d5524'];
@@ -1186,14 +1186,14 @@ function makeChibi(ci,hat,skin,of){return makeHero(of);const G=chibiGeos(COLORS[
  const sh=new THREE.Mesh(shadowGeo,shadowMat);sh.rotation.x=-Math.PI/2;sh.position.y=.03;g.add(sh);
  const chute=new THREE.Group();chute.position.y=3.1;chute.scale.setScalar(.72);addMesh(chuteGeo,VC,chute,.04,false);chute.visible=false;root.add(chute);
  scene.add(g);return{g,root,mat,legs,arms,gun,chute,sh,gw:null}}
-const VCB=new THREE.MeshBasicMaterial({vertexColors:true,color:new THREE.Color(1.45,1.45,1.45)}),VCBT=new THREE.MeshBasicMaterial({vertexColors:true,color:new THREE.Color(1.45,1.45,1.45),transparent:true,opacity:.45,depthWrite:false});
+const VCG=rimify(new THREE.MeshToonMaterial({vertexColors:true,gradientMap:grad,depthWrite:false}),.22),VCB=rimify(new THREE.MeshToonMaterial({vertexColors:true,gradientMap:grad,emissive:0x2a2a2a,depthWrite:false}),.3),VCBT=rimify(new THREE.MeshToonMaterial({vertexColors:true,gradientMap:grad,emissive:0x2a2a2a,transparent:true,opacity:.45,depthWrite:false}),.3);
 const VCT=rimify(new THREE.MeshToonMaterial({vertexColors:true,gradientMap:grad,transparent:true,opacity:.45,depthWrite:false}),.22);
 function setBack(m,w,r){const key=w?w+(r|0):'';if(m.bk===key)return;m.bk=key;
  if(!m.back){const C=m.C||CHARS[0],M=C.M,HBs=C.HB,S=C.HS;m.back=new THREE.Group();const inn=new THREE.Group();m.back.add(inn);m.back.userData.in=inn;
-  m.back.position.set(0,(.06)*S,(M.zc-M.td-.07-HBs[1][4])*S);m.back.rotation.set(0,0,.62);inn.rotation.set(-Math.PI/2,0,Math.PI);inn.position.set(0,-.16,0);(m.B&&m.B.spine?m.B.spine:m.root).add(m.back)}
- const inn=m.back.userData.in;inn.clear();m.trK=null;if(w&&WEAP[w]&&!isMelee(w))addMesh(weaponGeo(w,r|0),VCB,inn,0,false).receiveShadow=false}
+  m.back.position.set(0,(.06)*S,(M.zc-M.td-.16-HBs[1][4])*S);m.back.rotation.set(0,0,.62);inn.rotation.set(-Math.PI/2,0,Math.PI);inn.position.set(0,-.16,0);(m.B&&m.B.spine?m.B.spine:m.root).add(m.back)}
+ const inn=m.back.userData.in;inn.clear();m.trK=null;if(w&&WEAP[w]&&!isMelee(w)){const q=addMesh(weaponGeo(w,r|0),VCB,inn,0,false);q.receiveShadow=false;q.renderOrder=5}}
 function setGun(m,w,r){const key=w+(r|0);if(m.gw===key)return;m.gw=key;m.gun.clear();const mel=isMelee(w);
- if(w!=='f'&&WEAP[w]){const gg=new THREE.Group();addMesh(weaponGeo(w,r),m.sil?VCL:VC,gg,0);if(m.sil)addSil(gg,weaponGeo(w,r));if(mel&&!m.hero)gg.position.set(.38,-.05,-.25);m.gun.add(gg)}
+ if(w!=='f'&&WEAP[w]){const gg=new THREE.Group();const wm=addMesh(weaponGeo(w,r),m.hero?VCG:m.sil?VCL:VC,gg,0);if(m.hero)wm.renderOrder=5;if(m.sil)addSil(gg,weaponGeo(w,r));if(mel&&!m.hero)gg.position.set(.38,-.05,-.25);m.gun.add(gg)}
  m.arms[0].rotation.y=mel?.15:.42;m.arms[1].rotation.y=mel?-.15:-.42;m.arms[0].rotation.x=m.arms[1].rotation.x=mel?-.1:0;m.lw=w}
 function makeActor(id,name,ci,hat,skin,of){const m=makeChibi(ci,hat,skin,of),el=document.createElement('div');el.className='lbl';el.innerHTML='<em></em><b></b><i><s></s><u></u></i>';$('labels').appendChild(el);
  const a={id,name:'',ci,hat,skin,of,m,el,x:0,z:0,y:0,a:0,tx:0,tz:0,ty:0,ta:0,px:0,pz:0,hp:100,ar:0,alive:true,vis:false,walk:0,bush:false,w:'f',wr:0,dw:'f',dwr:0,st:'g',rv:0,rvT:0,lh:-1,la:-1,punch:0,pa:0,recoil:0,leafT:0,stepT:0,side:1,flash:0,sq:0,knx:0,knz:0};setName(a,name);return a}
@@ -1873,7 +1873,7 @@ function drawActor(a,dt,local,viewer,clk){
  setGun(m,a.dw||'f',a.dwr|0);if(m.hero){setBack(m,a.bw||'',a.bwr|0);if(m.back)m.back.visible=!(a.dieT>0)&&a.alive!==false&&a.st!=='p'}
  a.flash=Math.max(0,a.flash-dt);if(a.flash>0){const f=a.flash/.16;if(!m.hero)m.mat.emissive.setRGB(f,f*.25,f*.3);else if(f>.55){const w=1+6*(f-.55);m.mat.color.setRGB(w,w,w)}else m.mat.color.setRGB(1+f*1.3,1-f,1-f)}else{if(!m.hero)m.mat.emissive.setScalar(0);else m.mat.color.setScalar(1)}
  a.sq=Math.max(0,a.sq-dt);const sq=a.sq>0?Math.sin(a.sq/.25*Math.PI)*.22:0,SS=m.hero&&m.hp&&m.hp.ss||[1,1];a.hs=Math.max(0,(a.hs||0)-dt);let hx=1,hy=1;if(a.hs>0){const k=1-a.hs/.24,amp=(1-k)*(1-k)*(a.hsB||1),o=Math.cos(k*17)*.2*amp;hx=1+o;hy=1-o*1.2}m.root.scale.set((1+sq)*SS[0]*hx,(1-sq)*SS[1]*hy,(1+sq)*SS[0]*hx);
- if(a===meActor){const tr=!!me.bush;a.semi=tr;const k=tr+'|'+m.gw+'|'+m.bk;if(m.trK!==k){m.trK=k;for(const G of[m.gun,m.back])if(G)G.traverse(o=>{if(o.isMesh&&(o.material===VC||o.material===VCT))o.material=tr?VCT:VC;else if(o.isMesh&&(o.material===VCB||o.material===VCBT))o.material=tr?VCBT:VCB})}}
+ if(a===meActor){const tr=!!me.bush;a.semi=tr;const k=tr+'|'+m.gw+'|'+m.bk;if(m.trK!==k){m.trK=k;for(const G of[m.gun,m.back])if(G)G.traverse(o=>{if(o.isMesh){if(!o.userData.m0)o.userData.m0=o.material;const m0=o.userData.m0;o.material=tr?(m0===VCB?VCBT:VCT):m0}})}}
  if(a.st==='a'){m.legs[0].rotation.x=Math.sin(clk*3)*.3;m.legs[1].rotation.x=-Math.sin(clk*3)*.3;m.root.rotation.z=Math.sin(clk*1.6)*.08;m.root.position.y=0}
  else{if(moved>1)a.walk+=dt*(m.hero?clamp(moved*4.2,8,26):14);else if(!m.hero)a.walk*=.82;const s=Math.sin(a.walk);m.legs[0].rotation.x=s*.7;m.legs[1].rotation.x=-s*.7;m.root.position.y=Math.abs(s)*(m.hero?.035:.08);m.root.rotation.z=s*(m.hero?.025:.05)}
 
